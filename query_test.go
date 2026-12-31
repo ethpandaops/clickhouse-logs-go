@@ -72,12 +72,12 @@ func TestQuery_Validate(t *testing.T) {
 }
 
 func TestQuery_Build_MinimalQuery(t *testing.T) {
-	q := NewQuery(Internal).From(testFrom).To(testTo)
+	q := NewQuery(Internal).From(testFrom).To(testTo.Add(time.Nanosecond))
 	sql := q.build(orderNone)
 
 	assert.Contains(t, sql, "FROM internal.otel_logs")
-	assert.Contains(t, sql, "Timestamp >= toDateTime64('2025-01-01 00:00:00.000', 3)")
-	assert.Contains(t, sql, "Timestamp < toDateTime64('2025-01-01 01:00:00.000', 3)")
+	assert.Contains(t, sql, "Timestamp >= toDateTime64('2025-01-01 00:00:00.000000000', 9)")
+	assert.Contains(t, sql, "Timestamp < toDateTime64('2025-01-01 01:00:00.000000001', 9)")
 	assert.NotContains(t, sql, "ORDER BY")
 	assert.NotContains(t, sql, "LIMIT")
 }

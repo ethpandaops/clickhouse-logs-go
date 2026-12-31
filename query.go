@@ -253,8 +253,8 @@ func (q *Query) whereClause() string {
 	conditions := make([]string, 0, 8)
 
 	conditions = append(conditions,
-		fmt.Sprintf("Timestamp >= toDateTime64(%s, 3)", quoteLiteral(q.from.UTC().Format("2006-01-02 15:04:05.000"))),
-		fmt.Sprintf("Timestamp < toDateTime64(%s, 3)", quoteLiteral(q.to.UTC().Format("2006-01-02 15:04:05.000"))),
+		fmt.Sprintf("Timestamp >= toDateTime64(%s, 9)", quoteLiteral(q.from.UTC().Format("2006-01-02 15:04:05.000000000"))),
+		fmt.Sprintf("Timestamp < toDateTime64(%s, 9)", quoteLiteral(q.to.UTC().Format("2006-01-02 15:04:05.000000000"))),
 	)
 
 	if q.ingressUser != "" {
